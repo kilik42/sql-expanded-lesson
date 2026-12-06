@@ -1,0 +1,17 @@
+{
+  "name": "Case File 102 · SQL Mission Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y sqlite3 && python3 setup_db.py && cp .sqliterc ~/.sqliterc",
+  "postAttachCommand": "nohup python3 -m http.server 8000 --directory lab > /tmp/lab.log 2>&1 &",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "SQL Mission Lab", "onAutoForward": "openPreview" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": {
+      "extensions": ["qwtel.sqlite-viewer"],
+      "settings": { "editor.fontSize": 16, "terminal.integrated.fontSize": 15 }
+    }
+  }
+}
